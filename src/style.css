@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f6f3ec;
+    color: #16181d;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Warm Braun / Ciechanowski editorial instrument card (replaces sterile dark admin boxes!) */
+.instrument-card {
+  background: #ffffff;
+  border: 1px solid #ddd7cb;
+  box-shadow: 0 12px 32px -20px rgba(20, 22, 29, 0.2);
+}
+
+.instrument-bar {
+  background: #f1ede4;
+  border-color: #dfd9cd;
+}
+
+/* Only the live canvas / neural viewports stay deep charcoal graphite */
+.viewport-dark {
+  background: #11141c;
+}
+
+/* Legacy fallback if used for compact dark boxes */
+.lab-stage {
+  background: #11141c;
+  border: 1px solid #242a38;
+  box-shadow: 0 18px 36px -22px rgba(17, 20, 28, 0.45);
+}
+
+/* Editorial note block */
+.editorial-note {
+  background: #ffffff;
+  border: 1px solid #ddd7cb;
+  border-left: 4px solid #e85028;
+}
+
+/* Inline scrubbed number token (Bret Victor / Nicky Case signature!) */
+.scrub-token {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #fff2ec;
+  color: #c23b18;
+  border-bottom: 2px dashed #e85028;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 0.92em;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  transition: background-color 0.12s ease, transform 0.12s ease;
+}
+.scrub-token:hover,
+.scrub-token.is-dragging {
+  background: #ffe0d2;
+  transform: translateY(-1px);
+}
+
+/* Light-surface tactile sliders (for warm paper instrument strips) */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: #dcd6ca;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #16181d;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #e85028;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #16181d;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+/* Dark-surface telemetry sliders */
+input[type="range"].telemetry-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: #273043;
+  outline: none;
+}
+
+input[type="range"].telemetry-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e85028;
+  border: 2px solid #11141c;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+input[type="range"].telemetry-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].telemetry-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e85028;
+  border: 2px solid #11141c;
+  cursor: pointer;
+}
+
+input[type="range"].light-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: #dcd6ca;
+  outline: none;
+}
+
+input[type="range"].light-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #16181d;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+.track-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1120 / 680;
+  display: block;
+}
+
+/* Smooth page enter transition */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-page {
+  display: none;
+}
+.app-page.is-active {
+  display: block;
+  animation: pageEnter 0.24s ease-out;
+}

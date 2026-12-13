@@ -1,0 +1,17 @@
+{
+  "name": "blind-drivers-explorable",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Blind Drivers — An Hour of AI Explorable on how 13 neurons learn to drive from zero and generalize to unseen tracks.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^6.0.0"
+  }
+}

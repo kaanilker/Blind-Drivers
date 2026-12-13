@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blind Drivers · 13 Neurons on Unseen Circuits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased selection:bg-[#e85028] selection:text-white">
+    <!-- Top Multi-Page Editorial Header -->
+    <header class="sticky top-0 z-40 border-b border-[#dfd9cd] bg-[#f6f3ec]/95 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <a href="#page-1" data-goto-page="page-1" class="flex items-center gap-2.5 shrink-0 hover:opacity-80 transition-opacity">
+          <span class="w-7 h-7 rounded bg-[#16181d] text-[#f6f3ec] flex items-center justify-center font-mono text-xs font-bold border-b-2 border-[#e85028]">
+            13
+          </span>
+          <span class="font-display font-bold text-zinc-950 tracking-tight text-sm sm:text-base">
+            Blind Drivers
+          </span>
+        </a>
+
+        <nav class="flex items-center gap-1 overflow-x-auto py-1 text-xs sm:text-sm font-medium">
+          <button data-nav-page="page-1" class="px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap cursor-pointer">
+            <span class="font-mono text-[11px] opacity-60 mr-1">01</span>Single Car
+          </button>
+          <button data-nav-page="page-2" class="px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap cursor-pointer">
+            <span class="font-mono text-[11px] opacity-60 mr-1">02</span>The Swarm
+          </button>
+          <button data-nav-page="page-3" class="px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap cursor-pointer">
+            <span class="font-mono text-[11px] opacity-60 mr-1">03</span>The Race
+          </button>
+          <button data-nav-page="page-4" class="px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap cursor-pointer">
+            <span class="font-mono text-[11px] opacity-60 mr-1">04</span>How It Works
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0 relative">
+          <button
+            id="nav-garage-status"
+            data-goto-page="page-3"
+            class="hidden items-center px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer"
+          ></button>
+
+          <button
+            id="nav-sound-btn"
+            class="inline-flex px-2.5 py-1 rounded-md text-[11px] font-mono bg-white hover:bg-zinc-100 text-zinc-700 border border-[#d6d0c4] transition-colors cursor-pointer"
+            title="Toggle procedural Web Audio effects (Blindfold sonar, chimes, crash sparks)"
+          >
+            Sound: Off
+          </button>
+
+          <button
+            id="nav-passport-btn"
+            class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white hover:bg-zinc-100 text-zinc-800 border border-[#d6d0c4] transition-colors cursor-pointer"
+          >
+            Discoveries 0/5
+          </button>
+
+          <!-- Discovery Passport Popover -->
+          <div
+            id="nav-passport-popover"
+            class="hidden absolute right-0 top-11 w-72 sm:w-80 rounded-xl bg-white border border-[#d6d0c4] shadow-xl p-4 z-50"
+          >
+            <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+              Interactive Discovery Passport
+            </div>
+            <ul id="nav-passport-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thin racing-vermilion chapter progress bar -->
+      <div class="h-[2px] w-full bg-[#e5e0d5]">
+        <div id="top-progress-bar" class="h-full bg-[#e85028] transition-all duration-300" style="width: 25%"></div>
+      </div>
+    </header>
+
+    <main class="pb-24">
+      <!-- ================================================================ -->
+      <!-- PAGE 01: SINGLE CAR                                              -->
+      <!-- ================================================================ -->
+      <article id="page-1" class="app-page is-active">
+        <!-- Editorial Opening -->
+        <section class="pt-10 sm:pt-14 pb-6 px-4 sm:px-6 max-w-3xl mx-auto">
+          <div class="text-xs font-mono uppercase tracking-widest text-[#c23b18] font-semibold">
+            Part 01 of 04 · Single Car
+          </div>
+          <h1 class="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.08]">
+            One Blind Car, Five Distance Rays, and Thirteen Neurons
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-zinc-700 leading-relaxed">
+            This car has no camera, no GPS, and no map. All it knows is five straight distance rays cast from its
+            bumper. Before we explain anything, try messing with it: <strong>click anywhere on the road below</strong>
+            to drop orange obstacles directly in its path.
+          </p>
+        </section>
+
+        <!-- TOY 1.0: HERO "FIRST 5 SECONDS" LIVE OBSTACLE DODGE HOOK -->
+        <section class="px-4 sm:px-6 max-w-5xl mx-auto">
+          <div class="instrument-card rounded-2xl overflow-hidden">
+            <div class="px-4 py-2.5 instrument-bar border-b flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <div class="flex items-center gap-3">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#e85028]"></span>
+                <span id="p1-hero-status" class="text-zinc-800 font-semibold">13 neurons · dodging live obstacles</span>
+                <span id="p1-hero-cones" class="text-zinc-500">2 obstacles</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="p1-hero-blind" class="px-3 py-1 rounded-md bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] cursor-pointer transition-colors">
+                  Blindfold View
+                </button>
+                <button id="p1-hero-clear" class="px-3 py-1 rounded-md bg-white hover:bg-zinc-50 text-zinc-700 border border-[#d6d0c4] cursor-pointer transition-colors">
+                  Clear Cones
+                </button>
+              </div>
+            </div>
+            <div class="viewport-dark p-2">
+              <canvas id="p1-hero-canvas" class="w-full block rounded-lg touch-none" style="aspect-ratio: 960 / 260;"></canvas>
+            </div>
+            <div class="px-4 py-2.5 bg-white border-t border-[#ebe6dc] text-xs text-zinc-600 flex flex-wrap items-center justify-between gap-2">
+              <span>Notice the front wheels turning and the trail shifting from <strong class="text-emerald-700">green (throttle)</strong> to <strong class="text-rose-600">coral (braking)</strong> as it swerves around cones it has never seen before.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 1.1: MANUAL BLINDFOLD DRIVE -->
+        <section class="mt-14 px-4 sm:px-6 max-w-7xl mx-auto">
+          <div class="max-w-3xl mb-4">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-950">
+              1.1 · Try Driving Blind Yourself
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-zinc-700 leading-relaxed">
+              Before asking 13 neurons to survive a 4,000-pixel circuit, feel the constraint yourself. Drive normally
+              with WASD or Arrow keys, then flip on <strong>Blindfold Mode</strong> and press <strong>R</strong>. (Tip:
+              turn on <strong>Sound</strong> in the top bar for live Blindfold sonar pings as walls close in!)
+            </p>
+          </div>
+
+          <div class="instrument-card rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 instrument-bar border-b flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="p1-drive-track" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white text-zinc-900 border border-[#d6d0c4] outline-none cursor-pointer">
+                  <option value="grand-alpha">Grand Circuit Alpha (4,075 px)</option>
+                  <option value="endurance-beta">Endurance Technical Loop (3,752 px)</option>
+                  <option value="oval-speedway">Left-Turn Speedway (2,551 px)</option>
+                </select>
+                <button id="p1-drive-blindfold" class="px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] transition-colors cursor-pointer">
+                  Enable Blindfold Mode
+                </button>
+                <button id="p1-drive-reset" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-700 border border-[#d6d0c4] transition-colors cursor-pointer">
+                  Reset (R)
+                </button>
+              </div>
+              <div id="p1-drive-status" class="text-xs font-mono text-sky-700">
+                Ready — hold W / Up to drive
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12">
+              <div class="xl:col-span-9 p-2.5 viewport-dark">
+                <canvas id="p1-drive-canvas" class="track-canvas rounded-lg"></canvas>
+              </div>
+
+              <div class="xl:col-span-3 border-t xl:border-t-0 xl:border-l border-[#e3ddd2] p-4 flex flex-col justify-between gap-5 bg-[#faf8f4]">
+                <div>
+                  <div class="grid grid-cols-2 gap-2 mb-4">
+                    <div class="rounded-lg bg-white border border-[#e3ddd2] p-2.5">
+                      <div class="text-[10px] font-mono uppercase text-zinc-500">Progress</div>
+                      <div id="p1-drive-progress" class="text-lg font-mono font-bold text-zinc-950">0%</div>
+                    </div>
+                    <div class="rounded-lg bg-white border border-[#e3ddd2] p-2.5">
+                      <div class="text-[10px] font-mono uppercase text-zinc-500">Sector</div>
+                      <div id="p1-drive-sector" class="text-lg font-mono font-bold text-sky-700">S1 / 4</div>
+                    </div>
+                    <div class="rounded-lg bg-white border border-[#e3ddd2] p-2.5">
+                      <div class="text-[10px] font-mono uppercase text-[#c23b18]">Best Blind</div>
+                      <div id="p1-drive-best-blind" class="text-lg font-mono font-bold text-[#c23b18]">0%</div>
+                    </div>
+                    <div class="rounded-lg bg-white border border-[#e3ddd2] p-2.5">
+                      <div class="text-[10px] font-mono uppercase text-zinc-500">Time / Hits</div>
+                      <div class="text-sm font-mono font-bold text-zinc-900 mt-1">
+                        <span id="p1-drive-timer">0.0s</span> · <span id="p1-drive-crashes" class="text-rose-600">0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+                    Live Ray Readings (0 = Wall, 1 = Clear)
+                  </div>
+                  <div id="p1-drive-sensors" class="space-y-2 mb-5"></div>
+
+                  <div class="space-y-3 pt-3 border-t border-[#e3ddd2] text-xs font-mono">
+                    <div>
+                      <div class="flex justify-between text-zinc-700 mb-1">
+                        <span>Sensor Fan Angle</span>
+                        <span id="p1-drive-spread-val" class="text-zinc-950 font-semibold">65°</span>
+                      </div>
+                      <input id="p1-drive-spread" type="range" min="15" max="95" step="5" value="65" class="w-full studio-slider" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-zinc-700 mb-1">
+                        <span>Ray Reach</span>
+                        <span id="p1-drive-range-val" class="text-zinc-950 font-semibold">185px</span>
+                      </div>
+                      <input id="p1-drive-range" type="range" min="80" max="270" step="10" value="185" class="w-full studio-slider" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-[#e3ddd2]">
+                  <div class="text-[10px] font-mono uppercase text-zinc-500 mb-2 text-center">
+                    WASD / Arrow Keys or Hold Pad
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5 max-w-[200px] mx-auto select-none">
+                    <div></div>
+                    <button id="p1-key-up" class="py-2 rounded bg-white hover:bg-zinc-100 active:bg-zinc-900 active:text-white text-zinc-800 border border-[#d6d0c4] font-mono text-xs cursor-pointer">Gas</button>
+                    <div></div>
+                    <button id="p1-key-left" class="py-2 rounded bg-white hover:bg-zinc-100 active:bg-zinc-900 active:text-white text-zinc-800 border border-[#d6d0c4] font-mono text-xs cursor-pointer">Left</button>
+                    <button id="p1-key-down" class="py-2 rounded bg-white hover:bg-zinc-100 active:bg-rose-600 active:text-white text-zinc-800 border border-[#d6d0c4] font-mono text-xs cursor-pointer">Brake</button>
+                    <button id="p1-key-right" class="py-2 rounded bg-white hover:bg-zinc-100 active:bg-zinc-900 active:text-white text-zinc-800 border border-[#d6d0c4] font-mono text-xs cursor-pointer">Right</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOY 1.2: INLINE SCRUBBED NUMBERS + BLIND-SPOT DIAGRAM -->
+        <section class="mt-12 px-4 sm:px-6 max-w-4xl mx-auto">
+          <div class="instrument-card rounded-2xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-[#c23b18] font-semibold">
+                Interactive Concept · Sensor Geometry
+              </div>
+              <p class="mt-2 text-base sm:text-lg text-zinc-800 leading-relaxed">
+                Why do sensor geometry and ray count matter so much? Drag any highlighted number right inside this
+                sentence: the car casts
+                <span id="scrub-rays" class="scrub-token" title="Drag left or right">5 rays</span>
+                across a
+                <span id="scrub-spread" class="scrub-token" title="Drag left or right">65°</span>
+                fan reaching
+                <span id="scrub-range" class="scrub-token" title="Drag left or right">185px</span>
+                ahead — with <strong>no speedometer</strong>. Try dragging down to <strong>1 ray</strong> or
+                <strong>20°</strong> and see what vanishes into the red blind spot.
+              </p>
+              <div id="p1-blindspot-note" class="text-xs font-mono text-emerald-700 mt-3"></div>
+            </div>
+            <div class="md:col-span-6">
+              <div class="viewport-dark p-2 rounded-xl">
+                <canvas id="p1-blindspot-canvas" class="w-full block rounded-lg" style="aspect-ratio: 340 / 205;"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOY 1.3: CORNER MICROSCOPE + POLICY FIELD & 13-NEURON SYNAPSE EDITOR -->
+        <section class="mt-14 px-4 sm:px-6 max-w-7xl mx-auto">
+          <div class="max-w-3xl mb-4">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-950">
+              1.2 · Look Inside a Single Corner (Policy Field Microscope)
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-zinc-700 leading-relaxed">
+              On a full circuit, tiny weight tweaks are hard to see. Zoom 4× into a single right-hand hairpin below.
+              <strong>Drag the car anywhere inside the turn</strong> (or drag the blue dot to rotate it). Click
+              <strong>Load Evolved Brain</strong>, then click any <strong>Hidden Neuron (H1–H6)</strong> on the right
+              to switch into <strong>Neuron X-Ray</strong> mode and see exactly which region of the corner that single
+              neuron detects!
+            </p>
+          </div>
+
+          <div class="instrument-card rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 instrument-bar border-b flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex rounded-md overflow-hidden border border-[#d6d0c4] text-xs font-mono">
+                  <button id="p1-mode-micro" class="px-3 py-1.5 bg-zinc-900 text-white font-semibold cursor-pointer">4x Corner Microscope</button>
+                  <button id="p1-mode-full" class="px-3 py-1.5 bg-white text-zinc-700 cursor-pointer">Full Canyon Track</button>
+                </div>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-white border border-[#d6d0c4] text-xs font-mono text-zinc-800 cursor-pointer">
+                  <input id="p1-field-toggle" type="checkbox" checked class="accent-[#e85028] cursor-pointer" />
+                  <span>Show Policy Field</span>
+                </label>
+                <button id="p1-wire-reflex" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] cursor-pointer">
+                  Hand-Tuned Reflex
+                </button>
+                <button id="p1-wire-champ" class="px-3 py-1.5 rounded-md text-xs font-mono bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 font-semibold cursor-pointer">
+                  Load Evolved Brain
+                </button>
+                <button id="p1-wire-random" class="px-3 py-1.5 rounded-md text-xs font-mono bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 cursor-pointer">
+                  Randomize 50 Weights
+                </button>
+                <button id="p1-wire-restart" class="px-2.5 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-700 border border-[#d6d0c4] cursor-pointer">
+                  Reset
+                </button>
+              </div>
+              <div class="flex items-center gap-4 text-xs font-mono">
+                <label class="flex items-center gap-2 text-zinc-700">
+                  <span>Spread</span>
+                  <input id="p1-wire-spread" type="range" min="20" max="95" step="5" value="65" class="w-20 studio-slider" />
+                  <span id="p1-wire-spread-val" class="text-zinc-950 font-semibold w-8">65°</span>
+                </label>
+                <span class="text-zinc-500">Mode: <strong id="p1-wire-pct" class="text-zinc-900">Microscope</strong></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12">
+              <div class="xl:col-span-8 p-2.5 viewport-dark flex items-center justify-center">
+                <canvas id="p1-micro-canvas" class="w-full block rounded-lg touch-none" style="aspect-ratio: 520 / 330;"></canvas>
+                <canvas id="p1-wire-track" class="hidden track-canvas rounded-lg"></canvas>
+              </div>
+              <div class="xl:col-span-4 border-t xl:border-t-0 xl:border-l border-[#e3ddd2] p-4 flex flex-col justify-between gap-4 bg-[#faf8f4]">
+                <div class="viewport-dark p-1.5 rounded-lg">
+                  <canvas id="p1-wire-net" class="w-full rounded" style="aspect-ratio: 360 / 235;"></canvas>
+                </div>
+
+                <!-- Live Steering Attribution Bar (act_h * w_steer_h) -->
+                <div id="p1-wire-attrib" class="pt-1"></div>
+
+                <div class="pt-2 border-t border-[#e3ddd2]">
+                  <div id="p1-wire-node-title" class="text-xs font-mono font-semibold text-[#c23b18] mb-3">
+                    Selected: Output 1: STEER
+                  </div>
+                  <div id="p1-wire-sliders" class="space-y-2.5"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 1.4: SINGLE-CAR (1+1) HILL-CLIMBING TRAINER -->
+        <section class="mt-14 px-4 sm:px-6 max-w-7xl mx-auto">
+          <div class="max-w-3xl mb-4">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-950">
+              1.3 · Train a Single Car From Scratch (1+1 Evolution)
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-zinc-700 leading-relaxed">
+              Instead of hand-tuning 50 numbers, let <strong>one lone car</strong> teach itself. After every crash, it
+              mutates a few weights from its best brain so far and tries to beat its dashed green ghost path. Hit +50
+              Attempts and notice how slow single-car search can be when only one guess runs at a time.
+            </p>
+          </div>
+
+          <div class="instrument-card rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 instrument-bar border-b flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="p1-solo-play" class="px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold bg-[#e85028] hover:bg-[#d1431e] text-white cursor-pointer">
+                  Pause
+                </button>
+                <div class="inline-flex rounded-md overflow-hidden border border-[#d6d0c4] text-xs font-mono">
+                  <button data-p1-speed="1" class="px-2.5 py-1.5 bg-white text-zinc-700 cursor-pointer">1x</button>
+                  <button data-p1-speed="2" class="px-2.5 py-1.5 bg-zinc-900 text-white font-semibold cursor-pointer">2x</button>
+                  <button data-p1-speed="8" class="px-2.5 py-1.5 bg-white text-zinc-700 cursor-pointer">8x</button>
+                  <button data-p1-speed="20" class="px-2.5 py-1.5 bg-white text-zinc-700 cursor-pointer">20x</button>
+                </div>
+                <button id="p1-solo-ff10" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] cursor-pointer">
+                  +10 Attempts
+                </button>
+                <button id="p1-solo-ff50" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] cursor-pointer">
+                  +50 Attempts
+                </button>
+                <button id="p1-solo-reset" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-600 border border-[#d6d0c4] cursor-pointer">
+                  Reset
+                </button>
+                <button id="p1-autopsy-btn" disabled class="px-3 py-1.5 rounded-md text-xs font-mono bg-amber-50 hover:bg-amber-100 disabled:opacity-45 text-amber-900 border border-amber-300 font-semibold cursor-pointer">
+                  Inspect Last Crash (Rewind)
+                </button>
+              </div>
+              <button id="p1-solo-save" class="px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+                Save Solo Best to Race Garage
+              </button>
+            </div>
+
+            <!-- Crash Autopsy Rewind Bar (Delayed Credit Assignment: Why Evolution instead of Backprop!) -->
+            <div id="p1-autopsy-bar" class="hidden px-4 py-3 bg-amber-50 border-b border-amber-200 space-y-2 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono">
+                <strong class="text-amber-950">Crash Autopsy (Delayed Credit Assignment)</strong>
+                <div class="flex items-center gap-3">
+                  <span id="p1-autopsy-readout" class="text-[#c23b18] font-semibold">t = 0.00s before crash</span>
+                  <button id="p1-autopsy-close" class="px-2 py-0.5 rounded bg-white border border-amber-300 text-zinc-800 cursor-pointer">Resume Training</button>
+                </div>
+              </div>
+              <input id="p1-autopsy-slider" type="range" min="0" max="100" value="100" class="w-full studio-slider" />
+              <p class="text-zinc-700 leading-relaxed">
+                <strong>Why not Backpropagation?</strong> Scrub backward from <code>0.00s</code> to <code>-1.00s</code>: at the moment of impact the car is often already steering hard away from the wall. The real mistake happened a second earlier! Because we have no labeled "correct steering" per frame, evolution scores the entire run instead.
+              </p>
+            </div>
+
+            <div id="p1-solo-save-msg" class="hidden px-4 py-2 text-xs font-mono bg-emerald-50 text-emerald-800 border-b border-emerald-200"></div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-[#e3ddd2] bg-white divide-x divide-[#ebe6dc]">
+              <div class="px-4 py-2">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Attempt</div>
+                <div id="p1-solo-attempt" class="text-lg font-mono font-bold text-zinc-950">0</div>
+              </div>
+              <div class="px-4 py-2">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Improvements Kept</div>
+                <div id="p1-solo-improved" class="text-lg font-mono font-bold text-emerald-700">0</div>
+              </div>
+              <div class="px-4 py-2">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Best Ghost Record</div>
+                <div id="p1-solo-best" class="text-lg font-mono font-bold text-[#c23b18]">0%</div>
+              </div>
+              <div class="px-4 py-2">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Current Attempt</div>
+                <div id="p1-solo-curr" class="text-lg font-mono font-bold text-sky-700">0%</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12">
+              <div class="xl:col-span-8 p-2.5 viewport-dark">
+                <canvas id="p1-solo-track" class="track-canvas rounded-lg"></canvas>
+                <div class="px-2 pt-2 pb-1 flex items-center gap-5 text-[11px] font-mono text-slate-400">
+                  <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-400 mr-1.5"></span>Current Candidate</span>
+                  <span><span class="inline-block w-4 h-0.5 bg-emerald-400 align-middle mr-1.5"></span>Best Ghost Path</span>
+                </div>
+              </div>
+
+              <div class="xl:col-span-4 border-t xl:border-t-0 xl:border-l border-[#e3ddd2] p-4 flex flex-col justify-between gap-3 bg-[#faf8f4]">
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-zinc-500 mb-1.5">Candidate Brain (5 → 6 → 2)</div>
+                  <div class="viewport-dark p-1 rounded-lg">
+                    <canvas id="p1-solo-net" class="w-full rounded" style="aspect-ratio: 340 / 215;"></canvas>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-zinc-500 mb-1.5">Distance vs. Attempt</div>
+                  <div class="viewport-dark p-1 rounded-lg">
+                    <canvas id="p1-solo-chart" class="w-full rounded" style="aspect-ratio: 340 / 140;"></canvas>
+                  </div>
+                </div>
+                <div class="space-y-2.5 pt-2 border-t border-[#e3ddd2] text-xs font-mono">
+                  <div>
+                    <div class="flex justify-between text-zinc-700 mb-1">
+                      <span>Mutation Rate</span>
+                      <span id="p1-solo-mut-val" class="text-zinc-950 font-semibold">22%</span>
+                    </div>
+                    <input id="p1-solo-mut" type="range" min="2" max="60" step="2" value="22" class="w-full studio-slider" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-zinc-700 mb-1">
+                      <span>Mutation Step Size</span>
+                      <span id="p1-solo-step-val" class="text-zinc-950 font-semibold">0.45</span>
+                    </div>
+                    <input id="p1-solo-step" type="range" min="0.05" max="1.2" step="0.05" value="0.45" class="w-full studio-slider" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 editorial-note rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="max-w-2xl">
+              <div class="font-mono text-xs uppercase text-[#c23b18] font-semibold">Why unleash a swarm?</div>
+              <p class="mt-1 text-sm text-zinc-700 leading-relaxed">
+                A lone car searches one random tweak at a time. In Part 02, drop 60 blind cars onto the circuit together
+                and watch selection, crossover, and mutation conquer all four sectors in parallel.
+              </p>
+            </div>
+            <button data-goto-page="page-2" class="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition-colors cursor-pointer shrink-0">
+              Next: Part 02 · The Swarm →
+            </button>
+          </div>
+        </section>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- PAGE 02: THE SWARM                                               -->
+      <!-- ================================================================ -->
+      <article id="page-2" class="app-page">
+        <section class="pt-10 sm:pt-14 pb-8 px-4 sm:px-6 max-w-3xl mx-auto">
+          <div class="text-xs font-mono uppercase tracking-widest text-[#c23b18] font-semibold">
+            Part 02 of 04 · The Swarm
+          </div>
+          <h1 class="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.08]">
+            Sixty Blind Cars Evolving in Parallel
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-zinc-700 leading-relaxed">
+            Every car starts in Generation 0 with 50 random weights. Once the swarm crashes, the farthest survivors
+            breed through crossover and Gaussian mutation while elites survive intact. Click any car on the track to
+            inspect its brain, and hover the <strong>Evolution Filmstrip</strong> below the track to layer past
+            generations on top of the circuit.
+          </p>
+        </section>
+
+        <!-- STAGE 2.1: FULL SWARM ARENA + EVOLUTION FILMSTRIP -->
+        <section class="px-4 sm:px-6 max-w-7xl mx-auto">
+          <div class="instrument-card rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 instrument-bar border-b flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="p2-play" class="px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold bg-[#e85028] hover:bg-[#d1431e] text-white cursor-pointer">
+                  Pause
+                </button>
+                <div class="inline-flex rounded-md overflow-hidden border border-[#d6d0c4] text-xs font-mono">
+                  <button data-p2-speed="1" class="px-2.5 py-1.5 bg-white text-zinc-700 cursor-pointer">1x</button>
+                  <button data-p2-speed="3" class="px-2.5 py-1.5 bg-zinc-900 text-white font-semibold cursor-pointer">3x</button>
+                  <button data-p2-speed="8" class="px-2.5 py-1.5 bg-white text-zinc-700 cursor-pointer">8x</button>
+                  <button data-p2-speed="16" class="px-2.5 py-1.5 bg-white text-zinc-700 cursor-pointer">16x</button>
+                </div>
+                <button id="p2-ff5" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] font-semibold cursor-pointer">
+                  +5 Gens
+                </button>
+                <button id="p2-ff15" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] font-semibold cursor-pointer">
+                  +15 Gens
+                </button>
+                <button id="p2-reset" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white hover:bg-zinc-50 text-zinc-600 border border-[#d6d0c4] cursor-pointer">
+                  Reset Gen 0
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="p2-track-select" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white text-zinc-900 border border-[#d6d0c4] outline-none cursor-pointer">
+                  <option value="grand-alpha">Track: Grand Circuit Alpha</option>
+                  <option value="endurance-beta">Track: Endurance Loop</option>
+                  <option value="oval-speedway">Track: Left-Turn Speedway (Trap)</option>
+                </select>
+                <select id="p2-reward-select" class="px-3 py-1.5 rounded-md text-xs font-mono bg-white text-zinc-900 border border-[#d6d0c4] outline-none cursor-pointer" title="Change the fitness objective to test Reward Hacking">
+                  <option value="balanced">Reward: Gates + Speed (Balanced)</option>
+                  <option value="survival">Reward: Survival Time Only (Hack!)</option>
+                  <option value="speed">Reward: Pure Speed Only (Hack!)</option>
+                  <option value="safety">Reward: Centerline Safety</option>
+                </select>
+                <button id="p2-save-champ" class="px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+                  Save Champion → Part 03
+                </button>
+              </div>
+            </div>
+
+            <div id="p2-reward-formula" class="px-4 py-1.5 text-xs font-mono bg-[#faf8f4] text-zinc-600 border-b border-[#e3ddd2]">
+              score = gates×10 + avgSpeed×5 — Balanced racer: pushes straights and brakes before hairpins.
+            </div>
+            <div id="p2-save-msg" class="hidden px-4 py-2 text-xs font-mono bg-emerald-50 text-emerald-800 border-b border-emerald-200"></div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 border-b border-[#e3ddd2] bg-white divide-x divide-[#ebe6dc]">
+              <div class="px-4 py-2">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Generation</div>
+                <div id="p2-gen" class="text-lg font-mono font-bold text-zinc-950">0</div>
+              </div>
+              <div class="px-4 py-2">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Alive</div>
+                <div id="p2-alive" class="text-lg font-mono font-bold text-sky-700">60/60</div>
+              </div>
+              <div class="px-4 py-2">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Best Progress</div>
+                <div id="p2-best-pct" class="text-lg font-mono font-bold text-[#c23b18]">0%</div>
+              </div>
+              <div class="px-4 py-2">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Best Lap Time</div>
+                <div id="p2-best-lap" class="text-lg font-mono font-bold text-emerald-700">--</div>
+              </div>
+              <div class="px-4 py-2 col-span-2 sm:col-span-1">
+                <div class="text-[10px] font-mono uppercase text-zinc-500">Genetic Diversity</div>
+                <div id="p2-diversity" class="text-lg font-mono font-bold text-zinc-800">1.00</div>
+              </div>
+            </div>
+
+            <div class="px-4 py-2 border-b border-[#e3ddd2] bg-[#faf8f4] flex items-center gap-2">
+              <span class="text-[10px] font-mono uppercase text-zinc-500 shrink-0 mr-1">Sectors</span>
+              <div id="p2-sec-1" class="flex-1 py-1.5 px-2 rounded-md text-center text-[11px] font-mono bg-white text-zinc-400 border border-zinc-200">Sector 1 (25%)</div>
+              <div id="p2-sec-2" class="flex-1 py-1.5 px-2 rounded-md text-center text-[11px] font-mono bg-white text-zinc-400 border border-zinc-200">Sector 2 (50%)</div>
+              <div id="p2-sec-3" class="flex-1 py-1.5 px-2 rounded-md text-center text-[11px] font-mono bg-white text-zinc-400 border border-zinc-200">Sector 3 (75%)</div>
+              <div id="p2-sec-4" class="flex-1 py-1.5 px-2 rounded-md text-center text-[11px] font-mono bg-white text-zinc-400 border border-zinc-200">Sector 4 (Full Lap)</div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12">
+              <div class="xl:col-span-8 p-2.5 viewport-dark">
+                <canvas id="p2-track-canvas" class="track-canvas rounded-lg"></canvas>
+                <div class="px-2 pt-2 pb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                  <div class="flex items-center gap-4">
+                    <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-400 mr-1"></span>Inspected / Leader</span>
+                    <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-400/70 mr-1"></span>Swarm</span>
+                    <span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-500/40 mr-1"></span>Crashed</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="p2-inspect-label" class="text-slate-300">Following Current Leader</span>
+                    <button id="p2-follow-leader" class="hidden px-2 py-0.5 rounded bg-slate-800 text-sky-300 hover:bg-slate-700 cursor-pointer">
+                      Back to Leader
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="xl:col-span-4 border-t xl:border-t-0 xl:border-l border-[#e3ddd2] p-4 flex flex-col justify-between gap-3 bg-[#faf8f4]">
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-zinc-500 mb-1.5">Live 13-Neuron Brain (Click any car)</div>
+                  <div class="viewport-dark p-1 rounded-lg">
+                    <canvas id="p2-net-canvas" class="w-full rounded" style="aspect-ratio: 340 / 220;"></canvas>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-zinc-500 mb-1.5">Best vs. Swarm Average Fitness</div>
+                  <div class="viewport-dark p-1 rounded-lg">
+                    <canvas id="p2-chart-canvas" class="w-full rounded" style="aspect-ratio: 340 / 145;"></canvas>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 pt-2 border-t border-[#e3ddd2] text-xs font-mono">
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <div class="flex justify-between text-zinc-700 mb-1">
+                        <span>Swarm Size</span>
+                        <span id="p2-pop-val" class="text-zinc-950 font-semibold">60</span>
+                      </div>
+                      <input id="p2-pop" type="range" min="15" max="100" step="5" value="60" class="w-full studio-slider" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-zinc-700 mb-1">
+                        <span>Elites Kept</span>
+                        <span id="p2-elite-val" class="text-emerald-700 font-semibold">2</span>
+                      </div>
+                      <input id="p2-elite" type="range" min="0" max="6" step="1" value="2" class="w-full studio-slider" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <div class="flex justify-between text-zinc-700 mb-1">
+                        <span>Mutation Rate</span>
+                        <span id="p2-mut-val" class="text-zinc-950 font-semibold">15%</span>
+                      </div>
+                      <input id="p2-mut" type="range" min="0" max="45" step="1" value="15" class="w-full studio-slider" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-zinc-700 mb-1">
+                        <span>Mut. Strength</span>
+                        <span id="p2-str-val" class="text-zinc-950 font-semibold">0.38</span>
+                      </div>
+                      <input id="p2-str" type="range" min="0.05" max="1.0" step="0.05" value="0.38" class="w-full studio-slider" />
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-zinc-700 mb-1">
+                      <span>Sensor Fan Angle (Live)</span>
+                      <span id="p2-spread-val" class="text-[#c23b18] font-semibold">65°</span>
+                    </div>
+                    <input id="p2-spread" type="range" min="20" max="95" step="5" value="65" class="w-full studio-slider" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- NEW TOY 2.1B: EVOLUTION FILMSTRIP (ONION-SKIN MILESTONES) -->
+            <div class="px-4 py-3 border-t border-[#e3ddd2] bg-[#f1ede4]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-600 font-semibold">
+                  Evolution Filmstrip · Onion-Skin Milestone Paths
+                </span>
+                <span class="text-[10px] font-mono text-zinc-500">Hover to preview · Click to pin on circuit</span>
+              </div>
+              <div id="p2-filmstrip" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW TOY 2.2: "MUTATION WIND" — 1 PARENT, 25 OFFSPRING TRAJECTORY FAN -->
+        <section class="mt-12 px-4 sm:px-6 max-w-5xl mx-auto">
+          <div class="instrument-card rounded-2xl overflow-hidden">
+            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-[#c23b18] font-semibold">
+                  Micro-Explorable · Mutation Wind
+                </div>
+                <h3 class="mt-1 font-display text-2xl font-bold text-zinc-950">
+                  One Parent, 25 Mutated Futures
+                </h3>
+                <p class="mt-2 text-sm text-zinc-700 leading-relaxed">
+                  Why does mutation rate matter? Drag the single slider below to blow Gaussian noise across 25 offspring
+                  of the dashed white parent path. At <strong>0.00</strong>, all 25 repeat the same mistake. Around
+                  <strong>0.25</strong>, rare green trajectories discover a cleaner line through the chicane. Above
+                  <strong>0.80</strong>, noise turns into wall-smashing chaos.
+                </p>
+
+                <div class="mt-5 space-y-3">
+                  <div class="text-xs font-mono">
+                    <div class="flex justify-between text-zinc-800 mb-1.5">
+                      <span>Mutation Noise (σ)</span>
+                      <span id="p2-wind-sigma-val" class="text-[#c23b18] font-bold">0.28</span>
+                    </div>
+                    <input id="p2-wind-sigma" type="range" min="0" max="1.2" step="0.04" value="0.28" class="w-full studio-slider" />
+                  </div>
+                  <button id="p2-wind-resample" class="px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold bg-zinc-900 hover:bg-zinc-800 text-white cursor-pointer">
+                    Re-sample 25 New Offspring
+                  </button>
+                  <div id="p2-wind-stats" class="text-xs font-mono text-zinc-600 bg-[#f6f3ec] border border-[#e3ddd2] rounded-lg p-2.5"></div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7">
+                <div class="viewport-dark p-2 rounded-xl">
+                  <canvas id="p2-wind-canvas" class="w-full block rounded-lg" style="aspect-ratio: 620 / 260;"></canvas>
+                </div>
+                <div class="mt-2 flex flex-wrap items-center gap-4 text-[11px] font-mono text-zinc-500">
+                  <span><span class="inline-block w-3 h-0.5 bg-zinc-400 align-middle mr-1"></span>White dashed: Parent</span>
+                  <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 align-middle mr-1"></span>Beat parent</span>
+                  <span><span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500 align-middle mr-1"></span>Crashed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 2.3 + 2.4: A/B REGIME LAB & WEIGHT MATRIX EVOLUTION -->
+        <section class="mt-10 px-4 sm:px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 instrument-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-sky-700 font-semibold">Experiment 2.3 · Controlled A/B Test</div>
+              <h3 class="font-display text-xl font-bold text-zinc-950 mt-0.5">
+                Compare Two Evolution Regimes Head-to-Head
+              </h3>
+              <p class="mt-1 text-xs text-zinc-600 leading-relaxed">
+                Isolate one evolutionary parameter and race two independent swarms for 14 generations on Grand Circuit Alpha.
+              </p>
+
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                <select id="p2-ab-scenario" class="flex-1 min-w-[220px] px-3 py-2 rounded-md text-xs font-mono bg-white text-zinc-900 border border-[#d6d0c4] outline-none cursor-pointer">
+                  <option value="mut-zero">Mutation: 15% Healthy vs. 0% Frozen</option>
+                  <option value="mut-chaos">Stability: 15% + Elitism vs. 42% Chaos (No Elites)</option>
+                  <option value="sensors-narrow">Sensors: 65° Peripheral vs. 20° Tunnel Vision</option>
+                  <option value="pop-size">Population: 55 Cars vs. 8 Cars</option>
+                  <option value="arch-linear">Architecture: 5→6→2 (6 Hidden) vs. 5→2 (No Hidden Layer)</option>
+                </select>
+                <button id="p2-ab-run" class="px-4 py-2 rounded-md text-xs font-mono font-semibold bg-zinc-900 hover:bg-zinc-800 text-white cursor-pointer">
+                  Run 14-Gen Comparison
+                </button>
+              </div>
+            </div>
+
+            <div class="viewport-dark p-1.5 rounded-xl">
+              <canvas id="p2-ab-chart" class="w-full rounded-lg" style="aspect-ratio: 640 / 210;"></canvas>
+            </div>
+
+            <p id="p2-ab-summary" class="text-xs text-zinc-700 leading-relaxed">
+              Without mutation, Population B can only remix its Gen 0 weights and quickly plateaus while Population A keeps discovering new corners.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 instrument-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-[#c23b18] font-semibold">Inspector 2.4 · 50-Parameter DNA</div>
+              <h3 class="font-display text-xl font-bold text-zinc-950 mt-0.5">
+                Gen 0 Noise vs. Evolved Champion
+              </h3>
+              <p class="mt-1 text-xs text-zinc-600 leading-relaxed">
+                Each tile is one weight or bias (green = positive, red = negative). Hover or tap any tile to inspect its exact synapse.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="text-[11px] font-mono text-zinc-500 mb-1.5">Generation 0 Sample (Untrained)</div>
+                <div id="p2-matrix-gen0" class="grid grid-cols-10 gap-1"></div>
+              </div>
+              <div>
+                <div class="text-[11px] font-mono text-[#c23b18] font-semibold mb-1.5">Current Record Champion</div>
+                <div id="p2-matrix-champ" class="grid grid-cols-10 gap-1"></div>
+              </div>
+              <div id="p2-matrix-readout" class="px-3 py-1.5 rounded bg-[#f6f3ec] border border-[#e3ddd2] text-[11px] font-mono text-zinc-800">
+                Hover or tap any tile to inspect its synapse label and value.
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#e3ddd2] flex items-center justify-between gap-2">
+              <button data-goto-page="page-1" class="text-xs font-mono text-zinc-600 hover:text-zinc-950 cursor-pointer">
+                ← Back to Part 01
+              </button>
+              <button data-goto-page="page-3" class="px-4 py-2 rounded-lg bg-[#e85028] hover:bg-[#d1431e] text-white text-xs font-mono font-bold cursor-pointer">
+                Next: Part 03 · The Race →
+              </button>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- PAGE 03: THE RACE                                                -->
+      <!-- ================================================================ -->
+      <article id="page-3" class="app-page">
+        <section class="pt-10 sm:pt-14 pb-6 px-4 sm:px-6 max-w-3xl mx-auto">
+          <div class="text-xs font-mono uppercase tracking-widest text-[#c23b18] font-semibold">
+            Part 03 of 04 · The Race
+          </div>
+          <h1 class="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.08]">
+            Unseen Circuits, Overfitting, and a Full Grand Prix
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-zinc-700 leading-relaxed">
+            Anyone can ace a track by memorizing it. True intelligence shows up on roads a brain has never seen before.
+            Before launching the full 5-car Grand Prix, make a quick prediction on Turn 1.
+          </p>
+        </section>
+
+        <!-- NEW TOY 3.0: "WHO SURVIVES TURN 1?" PREDICTION POLL -->
+        <section class="px-4 sm:px-6 max-w-5xl mx-auto mb-12">
+          <div class="instrument-card rounded-2xl p-5 sm:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-[#c23b18] font-semibold">
+                  Predict First · Turn 1 Overfitting Test
+                </div>
+                <h2 class="mt-1 font-display text-2xl font-bold text-zinc-950">
+                  Who Survives the First Right Turn?
+                </h2>
+                <p class="mt-2 text-sm text-zinc-700 leading-relaxed">
+                  Three blind drivers line up on an unseen hairpin: <strong>CHAMP</strong> (trained on balanced curves),
+                  <strong>OVAL</strong> (trained only on left turns), and <strong>REFLEX</strong> (simple hand-coded rule).
+                  Click your prediction to fire the 4-second test!
+                </p>
+
+                <div class="mt-4 grid grid-cols-1 gap-2 text-xs font-mono">
+                  <button data-poll-choice="all-3" class="px-3 py-2 rounded-lg text-left bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] transition-colors cursor-pointer">
+                    A · All 3 cars clear Turn 1
+                  </button>
+                  <button data-poll-choice="champ-reflex" class="px-3 py-2 rounded-lg text-left bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] transition-colors cursor-pointer">
+                    B · Champion &amp; Reflex survive; Oval crashes
+                  </button>
+                  <button data-poll-choice="champ-only" class="px-3 py-2 rounded-lg text-left bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] transition-colors cursor-pointer">
+                    C · Only the 13-Neuron Champion survives
+                  </button>
+                </div>
+
+                <div class="mt-2 flex items-center justify-between">
+                  <div id="p3-poll-verdict" class="text-xs font-mono text-zinc-500">Pick A, B, or C to start the run.</div>
+                </div>
+                <button id="p3-poll-replay" class="hidden mt-2 text-xs font-mono text-[#c23b18] underline cursor-pointer">
+                  Replay Turn 1
+                </button>
+              </div>
+
+              <div class="lg:col-span-7">
+                <div class="viewport-dark p-2 rounded-xl">
+                  <canvas id="p3-poll-canvas" class="w-full block rounded-lg" style="aspect-ratio: 680 / 250;"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 3.1: MULTI-CAR GRAND PRIX + PROCEDURAL & DRAW TRACK STUDIO -->
+        <section class="px-4 sm:px-6 max-w-7xl mx-auto">
+          <div class="max-w-3xl mb-4">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-zinc-950">
+              3.1 · Full 5-Car Unseen Grand Prix &amp; Custom Track Studio
+            </h2>
+            <p class="mt-1.5 text-sm sm:text-base text-zinc-700 leading-relaxed">
+              Race two independent champions, the Oval Specialist, the Reflex baseline, and your saved brain (or join
+              with WASD) across four unseen tracks, fresh procedural circuits, or your own hand-drawn track. Click any
+              node in the brain panel to sever sensors or neurons mid-race.
+            </p>
+          </div>
+
+          <div class="instrument-card rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 instrument-bar border-b flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button data-p3-track="unseen-alpine" class="px-3 py-1.5 rounded-md text-xs font-mono border border-[#d6d0c4] cursor-pointer transition-colors">
+                  Unseen 1: Alpine Switchbacks
+                </button>
+                <button data-p3-track="unseen-canyon" class="px-3 py-1.5 rounded-md text-xs font-mono border border-[#d6d0c4] cursor-pointer transition-colors">
+                  Unseen 2: Narrow Canyon
+                </button>
+                <button data-p3-track="unseen-monza" class="px-3 py-1.5 rounded-md text-xs font-mono border border-[#d6d0c4] cursor-pointer transition-colors">
+                  Unseen 3: Apex Valley
+                </button>
+                <button data-p3-track="unseen-serpent" class="px-3 py-1.5 rounded-md text-xs font-mono border border-[#d6d0c4] cursor-pointer transition-colors">
+                  Unseen 4: Serpent Basin
+                </button>
+                <button data-p3-track="oval-speedway" class="px-3 py-1.5 rounded-md text-xs font-mono border border-[#d6d0c4] cursor-pointer transition-colors">
+                  Control: Left Speedway
+                </button>
+              </div>
+              <button id="p3-draw-btn" class="px-3.5 py-1.5 rounded-md text-xs font-mono font-semibold bg-white hover:bg-zinc-50 text-zinc-800 border border-zinc-300 cursor-pointer">
+                Draw Custom Track
+              </button>
+            </div>
+
+            <div class="px-4 py-2.5 border-b border-[#e3ddd2] bg-[#faf8f4] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+              <div class="flex flex-wrap items-center gap-3">
+                <button id="p3-gen-track" class="px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">
+                  Generate New Unseen Circuit
+                </button>
+                <label class="flex items-center gap-2 text-zinc-700">
+                  <span>Turns</span>
+                  <input id="p3-gen-comp" type="range" min="2" max="5" step="1" value="4" class="w-16 studio-slider" />
+                  <span id="p3-gen-comp-val" class="text-zinc-950 font-semibold">4</span>
+                </label>
+                <label class="flex items-center gap-2 text-zinc-700">
+                  <span>Width</span>
+                  <input id="p3-gen-width" type="range" min="28" max="44" step="2" value="33" class="w-16 studio-slider" />
+                  <span id="p3-gen-width-val" class="text-zinc-950 font-semibold">66px</span>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#d6d0c4] text-zinc-800 cursor-pointer">
+                  <input id="p3-human-toggle" type="checkbox" class="accent-[#e85028] cursor-pointer" />
+                  <span>Join Race (WASD / Arrows)</span>
+                </label>
+                <select id="p3-laps-select" class="px-2.5 py-1 rounded-md bg-white text-zinc-900 border border-[#d6d0c4] outline-none cursor-pointer">
+                  <option value="1">1 Lap</option>
+                  <option value="2" selected>2 Laps</option>
+                  <option value="3">3 Laps</option>
+                  <option value="0">Endless</option>
+                </select>
+                <div class="inline-flex rounded-md overflow-hidden border border-[#d6d0c4]">
+                  <button data-p3-speed="1" class="px-2 py-1 bg-zinc-900 text-white font-semibold cursor-pointer">1x</button>
+                  <button data-p3-speed="2" class="px-2 py-1 bg-white text-zinc-700 cursor-pointer">2x</button>
+                  <button data-p3-speed="4" class="px-2 py-1 bg-white text-zinc-700 cursor-pointer">4x</button>
+                </div>
+                <button id="p3-pause" class="px-2.5 py-1 rounded-md bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] cursor-pointer">Pause</button>
+                <button id="p3-blindfold" class="px-2.5 py-1 rounded-md bg-white hover:bg-zinc-50 text-zinc-800 border border-[#d6d0c4] cursor-pointer">Blindfold</button>
+                <button id="p3-restart" class="px-2.5 py-1 rounded-md bg-[#e85028] hover:bg-[#d1431e] text-white font-semibold cursor-pointer">Restart</button>
+              </div>
+            </div>
+
+            <div id="p3-draw-bar" class="hidden px-4 py-2.5 bg-amber-50 border-b border-amber-200 space-y-1.5 text-xs font-mono">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="text-amber-900">
+                  Draw Mode: drag a smooth closed loop without crossing lines, then release to launch the 5-car race.
+                </div>
+                <div class="flex items-center gap-3">
+                  <label class="flex items-center gap-2 text-zinc-800">
+                    <span>Road Width</span>
+                    <input id="p3-draw-width" type="range" min="26" max="50" value="34" class="w-20 studio-slider" />
+                    <span id="p3-draw-width-val" class="text-[#c23b18] font-bold">68px</span>
+                  </label>
+                  <button id="p3-draw-cancel" class="px-2.5 py-1 rounded bg-white hover:bg-zinc-100 text-zinc-800 border border-[#d6d0c4] cursor-pointer">Cancel</button>
+                </div>
+              </div>
+              <div id="p3-draw-error" class="hidden text-rose-700 font-semibold"></div>
+            </div>
+
+            <div class="px-4 py-2 border-b border-[#e3ddd2] bg-white flex flex-wrap items-baseline justify-between gap-2">
+              <div id="p3-track-title" class="font-display font-bold text-zinc-950 text-base">Alpine Switchbacks</div>
+              <div id="p3-track-meta" class="text-xs font-mono text-zinc-500"></div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12">
+              <div class="xl:col-span-8 p-2.5 viewport-dark">
+                <canvas id="p3-track-canvas" class="track-canvas rounded-lg touch-none"></canvas>
+              </div>
+
+              <div class="xl:col-span-4 border-t xl:border-t-0 xl:border-l border-[#e3ddd2] p-4 flex flex-col justify-between gap-4 bg-[#faf8f4]">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 font-semibold">Live Standings (Click driver)</span>
+                  </div>
+                  <div class="rounded-lg border border-[#e3ddd2] overflow-hidden bg-white">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="text-[10px] font-mono uppercase text-zinc-500 bg-[#f1ede4]">
+                          <th class="py-1.5 pl-2.5 pr-1">#</th>
+                          <th class="py-1.5 px-1.5">Driver</th>
+                          <th class="py-1.5 px-1.5 text-right">Best Lap</th>
+                          <th class="py-1.5 pl-1.5 pr-2.5 text-right">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="p3-leaderboard"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-[#e3ddd2]">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-mono uppercase text-[#c23b18] font-semibold">
+                      Fault Injection: <span id="p3-focus-name" class="text-zinc-900">Alpha Champion</span>
+                    </span>
+                    <button id="p3-heal-btn" class="text-[11px] font-mono text-sky-700 hover:text-sky-900 underline cursor-pointer">
+                      Reset Faults
+                    </button>
+                  </div>
+                  <div class="viewport-dark p-1 rounded-lg">
+                    <canvas id="p3-net-canvas" class="w-full rounded" style="aspect-ratio: 340 / 235;"></canvas>
+                  </div>
+
+                  <div class="mt-2.5 space-y-2">
+                    <div id="p3-fault-status" class="text-xs font-mono text-zinc-500"></div>
+                    <div class="flex items-center gap-2 text-xs font-mono text-zinc-700">
+                      <span class="shrink-0">Ray Noise (σ)</span>
+                      <input id="p3-noise-slider" type="range" min="0" max="25" step="1" value="0" class="flex-1 studio-slider" />
+                      <span id="p3-noise-val" class="w-8 text-right text-[#c23b18] font-bold">0%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-[#e3ddd2] space-y-1.5">
+                  <div class="flex items-center justify-between text-[10px] font-mono uppercase text-zinc-500">
+                    <span>Focused DNA (50 params)</span>
+                    <span id="p3-dna-readout" class="text-zinc-700 normal-case">Tap or hover a tile</span>
+                  </div>
+                  <div id="p3-dna-grid" class="grid grid-cols-10 gap-1"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 3.3: ASYNC 5-CIRCUIT CHAMPIONSHIP STANDINGS TABLE -->
+        <section class="mt-10 px-4 sm:px-6 max-w-7xl mx-auto">
+          <div class="instrument-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">Benchmark 3.3 · Multi-Circuit Standings</div>
+                <h3 class="font-display text-xl font-bold text-zinc-950 mt-0.5">
+                  Unseen Grand Prix Championship Table
+                </h3>
+                <p class="text-xs text-zinc-600 mt-0.5">
+                  Points (25 / 18 / 15 / 12 / 10) are awarded only on the 5 unseen circuits. Left-Turn Speedway is listed on the right as a control.
+                </p>
+              </div>
+              <button id="p3-champ-run" class="px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-zinc-900 hover:bg-zinc-800 text-white cursor-pointer">
+                Re-Run Championship (New Random GP)
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="text-[10px] font-mono uppercase text-zinc-500">
+                    <th class="pb-2.5 pr-3">Driver</th>
+                    <th class="pb-2.5 px-2 text-center">Alpine</th>
+                    <th class="pb-2.5 px-2 text-center">Canyon</th>
+                    <th class="pb-2.5 px-2 text-center">Apex GP</th>
+                    <th class="pb-2.5 px-2 text-center">Serpent</th>
+                    <th class="pb-2.5 px-2 text-center">Random</th>
+                    <th class="pb-2.5 px-2 text-center text-zinc-400">Oval (Ctrl)</th>
+                    <th class="pb-2.5 pl-3 text-right text-[#c23b18]">Unseen Pts</th>
+                  </tr>
+                </thead>
+                <tbody id="p3-champ-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-8 editorial-note rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="max-w-2xl">
+              <div class="font-mono text-xs uppercase text-[#c23b18] font-semibold">Open the engine</div>
+              <p class="mt-1 text-sm text-zinc-700 leading-relaxed">
+                Step into Part 04 to drag live ray-wall geometry, bend a single tanh neuron, and breed real champion DNA
+                on a live test track where clicking any gene flips its sign mid-drive.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <button data-goto-page="page-2" class="px-4 py-2.5 rounded-lg border border-zinc-300 hover:bg-zinc-100 text-zinc-800 text-sm font-medium cursor-pointer">
+                ← Part 02
+              </button>
+              <button data-goto-page="page-4" class="px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold cursor-pointer">
+                Next: Part 04 · How It Works →
+              </button>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- PAGE 04: HOW IT WORKS (DEDICATED END PAGE)                       -->
+      <!-- ================================================================ -->
+      <article id="page-4" class="app-page">
+        <section class="pt-10 sm:pt-14 pb-8 px-4 sm:px-6 max-w-3xl mx-auto">
+          <div class="text-xs font-mono uppercase tracking-widest text-[#c23b18] font-semibold">
+            Part 04 of 04 · How It Works
+          </div>
+          <h1 class="mt-2 font-display text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.08]">
+            Under the Hood: Rays, Neurons, Evolution, and Generalization
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-zinc-700 leading-relaxed">
+            No machine-learning frameworks or black boxes power this simulation. Everything reduces to three compact
+            mechanisms running at 60 frames per second. Every mechanism below is live: drag handles, tune weights, breed
+            real champion DNA, and sabotage individual genes mid-drive.
+          </p>
+        </section>
+
+        <div class="px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
+          <!-- WIDGET 4.1: RAY-SEGMENT INTERSECTION -->
+          <section class="instrument-card rounded-2xl p-6 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-5">
+                <div class="text-xs font-mono uppercase text-zinc-500">Mechanism 01 · Sensing</div>
+                <h2 class="mt-1 font-display text-2xl font-bold text-zinc-950">
+                  2D Ray-Segment Intersection
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-zinc-700 leading-relaxed">
+                  Track walls are stored as straight line segments from <strong>A</strong> to <strong>B</strong>,
+                  indexed in a 16×10 spatial grid so each beam only checks nearby walls. For a ray starting at
+                  <strong>O</strong> in direction <strong>D</strong>, two 2D cross products compute the exact hit:
+                </p>
+                <div class="mt-3 p-3 rounded-lg bg-[#f6f3ec] border border-[#e3ddd2] font-mono text-xs text-zinc-800 space-y-1">
+                  <div>t = ((A − O) × (B − A)) / (D × (B − A))</div>
+                  <div>u = ((A − O) × D) / (D × (B − A))</div>
+                </div>
+                <p class="mt-3 text-sm text-zinc-600 leading-relaxed">
+                  A valid wall hit occurs when <code class="px-1 bg-zinc-100 rounded">0 ≤ t ≤ R</code> and
+                  <code class="px-1 bg-zinc-100 rounded">0 ≤ u ≤ 1</code>. Drag any of the four handles on the right.
+                </p>
+              </div>
+
+              <div class="lg:col-span-7">
+                <div class="rounded-xl overflow-hidden border border-[#e3ddd2]">
+                  <div class="viewport-dark">
+                    <canvas id="p4-ray-canvas" class="w-full block touch-none" style="aspect-ratio: 540 / 310;"></canvas>
+                  </div>
+                  <div class="px-4 py-3 border-t border-[#e3ddd2] grid grid-cols-3 gap-2 text-xs font-mono bg-white">
+                    <div>
+                      <span class="text-zinc-500 block">Distance (t)</span>
+                      <strong id="p4-ray-t" class="text-zinc-950">--</strong>
+                    </div>
+                    <div>
+                      <span class="text-zinc-500 block">Segment Fraction (u)</span>
+                      <strong id="p4-ray-u" class="text-sky-700">--</strong>
+                    </div>
+                    <div>
+                      <span class="text-zinc-500 block">Sensor Input (t / R)</span>
+                      <strong id="p4-ray-norm" class="text-emerald-700">--</strong>
+                    </div>
+                  </div>
+                  <div class="px-4 py-2 border-t border-[#ebe6dc] bg-[#faf8f4]">
+                    <div id="p4-ray-state" class="text-xs font-mono text-zinc-700"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- WIDGET 4.2: SINGLE NEURON & TANH CURVE -->
+          <section class="instrument-card rounded-2xl p-6 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-6">
+                <div class="text-xs font-mono uppercase text-zinc-500">Mechanism 02 · Decision</div>
+                <h2 class="mt-1 font-display text-2xl font-bold text-zinc-950">
+                  Inside a Single Artificial Neuron
+                </h2>
+                <p class="mt-2 text-sm text-zinc-700 leading-relaxed">
+                  Each hidden and output neuron multiplies its incoming signals by weights, adds a bias, and passes the
+                  sum through <code class="px-1 bg-zinc-100 rounded">tanh(z)</code> so the output stays smoothly between
+                  <strong>−1</strong> (full left / brake) and <strong>+1</strong> (full right / throttle).
+                </p>
+
+                <div id="p4-neuron-controls" class="mt-4"></div>
+
+                <div class="mt-3 flex items-center gap-3 text-xs font-mono">
+                  <span class="w-16 text-zinc-700 font-semibold">Bias (b)</span>
+                  <input id="p4-neuron-bias" type="range" min="-2" max="2" step="0.05" value="0" class="flex-1 studio-slider" />
+                  <span id="p4-neuron-bias-val" class="w-11 text-right text-zinc-900">+0.00</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-lg bg-[#faf8f4] border border-[#e3ddd2] p-3">
+                    <div class="text-[10px] font-mono uppercase text-zinc-500">Weighted Sum z</div>
+                    <div id="p4-neuron-z" class="text-xl font-mono font-bold text-zinc-950 mt-0.5">+0.00</div>
+                  </div>
+                  <div class="rounded-lg bg-[#faf8f4] border border-[#e3ddd2] p-3">
+                    <div class="text-[10px] font-mono uppercase text-zinc-500">Output tanh(z)</div>
+                    <div id="p4-neuron-y" class="text-xl font-mono font-bold text-emerald-700 mt-0.5">+0.000</div>
+                  </div>
+                </div>
+                <div class="viewport-dark p-1.5 rounded-xl">
+                  <canvas id="p4-tanh-canvas" class="w-full rounded-lg" style="aspect-ratio: 420 / 220;"></canvas>
+                </div>
+                <p class="text-xs text-zinc-600 leading-relaxed">
+                  Placing 6 hidden neurons between 5 sensors and 2 outputs allows nonlinear cornering rules in just 50 numbers.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- UPGRADED WIDGET 4.3: BREED REAL DNA & DRIVE THE OFFSPRING LIVE! -->
+          <section class="instrument-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+              <div class="max-w-2xl">
+                <div class="text-xs font-mono uppercase text-[#c23b18] font-semibold">Mechanism 03 · Live Neuroevolution Lab</div>
+                <h2 class="mt-1 font-display text-2xl font-bold text-zinc-950">
+                  Breed Real Champion DNA — Then Drive &amp; Sabotage the Child
+                </h2>
+                <p class="mt-2 text-sm text-zinc-700 leading-relaxed">
+                  Combine our real evolved <strong>Alpha Champion (Parent A)</strong> with another evolved parent below.
+                  The newborn 50-gene child immediately drives live on the unseen Apex Valley circuit. <strong>Click any
+                  gene tile in the Offspring strip</strong> to flip its sign (<code class="px-1 bg-zinc-100 rounded">× -1</code>)
+                  mid-lap and see which single weight breaks steering!
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+                <select id="p4-parent-b-select" class="px-2.5 py-2 rounded-lg bg-white border border-[#d6d0c4] text-zinc-900 cursor-pointer">
+                  <option value="endurance">Parent B: Endurance Champ</option>
+                  <option value="oval">Parent B: Oval Specialist</option>
+                </select>
+                <label class="flex items-center gap-2 text-zinc-700">
+                  <span>Mutation</span>
+                  <input id="p4-breed-mut" type="range" min="0" max="50" step="2" value="14" class="w-20 studio-slider" />
+                  <span id="p4-breed-mut-val" class="w-8 font-bold">14%</span>
+                </label>
+                <button id="p4-breed-btn" class="px-4 py-2 rounded-lg bg-[#e85028] hover:bg-[#d1431e] text-white font-semibold cursor-pointer">
+                  Breed &amp; Launch Child
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-7 space-y-4">
+                <div>
+                  <div class="text-[11px] font-mono text-zinc-500 mb-1.5">Parent A · Real Alpha Champion DNA (50 params)</div>
+                  <div id="p4-dna-a" class="grid grid-cols-10 sm:grid-cols-[repeat(25,minmax(0,1fr))] gap-1"></div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-mono text-zinc-500 mb-1.5">Parent B · Selected Evolved DNA (50 params)</div>
+                  <div id="p4-dna-b" class="grid grid-cols-10 sm:grid-cols-[repeat(25,minmax(0,1fr))] gap-1"></div>
+                </div>
+                <div class="pt-3 border-t border-[#e3ddd2]">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[11px] font-mono text-[#c23b18] font-semibold">Offspring DNA (amber = mutated · blue = flipped by you)</span>
+                    <span id="p4-breed-stats" class="text-[11px] font-mono text-zinc-600"></span>
+                  </div>
+                  <div id="p4-dna-child" class="grid grid-cols-10 sm:grid-cols-[repeat(25,minmax(0,1fr))] gap-1"></div>
+                  <div id="p4-gene-note" class="mt-2.5 px-3 py-1.5 rounded bg-[#f6f3ec] border border-[#e3ddd2] text-[11px] font-mono text-zinc-800"></div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] font-mono uppercase text-zinc-500 font-semibold">Live Offspring Test Track</span>
+                  <span id="p4-child-status" class="text-xs font-mono text-emerald-700 font-semibold">Driving live</span>
+                </div>
+                <div class="viewport-dark p-1.5 rounded-xl">
+                  <canvas id="p4-child-canvas" class="track-canvas rounded-lg"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MECHANISM 04: INTERACTIVE TAPE VS. 13-NEURON GENERALIZATION EXPERIMENT -->
+          <section class="instrument-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+              <div class="max-w-2xl">
+                <div class="text-xs font-mono uppercase text-[#c23b18] font-semibold">Mechanism 04 · Interactive Proof of Generalization</div>
+                <h2 class="mt-1 font-display text-2xl font-bold text-zinc-950">
+                  Memorizing Tape (TAPE) vs. Reactive 13 Neurons (13N)
+                </h2>
+                <p class="mt-2 text-sm text-zinc-700 leading-relaxed">
+                  <strong>TAPE</strong> memorized the exact steering and throttle timing of a flawless lap on Grand
+                  Circuit Alpha, with zero sensors. On the unmodified track it looks just as smart as <strong>13N</strong>.
+                  Flip either switch below to break the illusion!
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#faf8f4] border border-[#d6d0c4] text-zinc-800 cursor-pointer">
+                  <input id="p4-gen-nudge" type="checkbox" class="accent-[#e85028] cursor-pointer" />
+                  <span>Nudge Start (+16px)</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#faf8f4] border border-[#d6d0c4] text-zinc-800 cursor-pointer">
+                  <input id="p4-gen-mirror" type="checkbox" class="accent-[#e85028] cursor-pointer" />
+                  <span>Mirror Circuit (L ↔ R)</span>
+                </label>
+                <button id="p4-gen-relaunch" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-semibold cursor-pointer">
+                  Relaunch
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-8 viewport-dark p-1.5 rounded-xl">
+                <canvas id="p4-gen-canvas" class="track-canvas rounded-lg"></canvas>
+              </div>
+              <div class="lg:col-span-4 space-y-3">
+                <div class="rounded-xl bg-[#faf8f4] border border-[#e3ddd2] p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono text-zinc-700"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-500 mr-1.5"></span>13N (Reactive Brain)</span>
+                    <span id="p4-stat-net" class="text-xs font-mono font-semibold text-emerald-700">Driving</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono text-zinc-700"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-400 mr-1.5"></span>TAPE (Memorized Timing)</span>
+                    <span id="p4-stat-tape" class="text-xs font-mono font-semibold text-sky-700">Driving</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono text-zinc-700"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-500 mr-1.5"></span>OVAL (Left-Turn Only)</span>
+                    <span id="p4-stat-oval" class="text-xs font-mono font-semibold text-rose-600">Driving</span>
+                  </div>
+                </div>
+                <p id="p4-gen-note" class="text-xs font-mono text-zinc-700 leading-relaxed bg-amber-50 border border-amber-200 rounded-xl p-3"></p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-zinc-700 leading-relaxed">
+              <div class="p-4 rounded-xl bg-[#faf8f4] border border-[#e3ddd2]">
+                <div class="font-display font-bold text-zinc-950">1. No Memory Prevents Memorization</div>
+                <p class="mt-1.5">
+                  The network is purely feedforward with no clock, coordinates, or state. It cannot memorize "turn right
+                  at second 4.2"; the only surviving policy is reacting cleanly to local wall distances.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#faf8f4] border border-[#e3ddd2]">
+                <div class="font-display font-bold text-zinc-950">2. Small Capacity Forces Simplicity</div>
+                <p class="mt-1.5">
+                  With only 50 parameters, the brain lacks capacity to over-specialize on tiny quirks of one circuit. It
+                  settles into compact steering geometry that transfers across arbitrary corners.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#faf8f4] border border-[#e3ddd2]">
+                <div class="font-display font-bold text-zinc-950">3. Training Diversity Still Decides Everything</div>
+                <p class="mt-1.5">
+                  As the Oval Specialist showed on Part 03, even 13 memoryless neurons fail instantly when trained only
+                  on left turns. Real-world AI breaks the exact same way when training data lacks variety.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- PLAYER-FACING CLOSING CTA -->
+          <section class="rounded-2xl bg-[#16181d] text-[#f6f3ec] p-6 sm:p-8 border-b-4 border-[#e85028]">
+            <div class="max-w-2xl">
+              <div class="text-xs font-mono uppercase text-[#f59e0b] font-semibold">Your Turn to Break the Theory</div>
+              <h3 class="font-display text-2xl font-bold text-white mt-1">
+                Can You Stump 13 Blind Neurons?
+              </h3>
+              <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+                Head back to Part 03 to sketch your hardest hand-drawn circuit and race the AI pack yourself, drop a
+                wall of traffic cones in Part 01's Hero corridor, or evolve an overfitted Left-Speedway swarm in Part 02.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button data-goto-page="page-3" class="px-4 py-2.5 rounded-lg bg-[#e85028] hover:bg-[#d1431e] text-white text-xs font-mono font-bold cursor-pointer">
+                Draw a Track &amp; Race (Part 03)
+              </button>
+              <button data-goto-page="page-2" class="px-4 py-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-mono font-semibold cursor-pointer">
+                Evolve a Custom Swarm (Part 02)
+              </button>
+              <button data-goto-page="page-1" class="px-4 py-2.5 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-zinc-300 text-xs font-mono cursor-pointer">
+                Drop Cones on Part 01
+              </button>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
